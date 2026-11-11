@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crossbanned Studios</title>
+<meta name="description" content="Crossbanned Studios makes original slots for Stake Engine. Our first game, Femboy Wilds, is the world's first femboy slot.">
+<meta property="og:title" content="Crossbanned Studios">
+<meta property="og:description" content="Original slots for Stake Engine. Home of Femboy Wilds, the world's first femboy slot.">
+<meta property="og:image" content="https://crossbanned.github.io/assets/og-image.jpg">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@crossbanned">
+<meta name="theme-color" content="#141519">
+<!-- the site is dark already: Dark Reader and browsers' forced dark modes should leave it alone -->
+<meta name="color-scheme" content="dark">
+<meta name="darkreader-lock">
+<link rel="icon" href="assets/icon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<link rel="preload" href="assets/fonts/gauge-semibold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/read-regular.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+	/* our own fonts: Read for headings and text; Gauge, the bet bar's number font, only for the facts' numbers (Riley, Nov 11:
+	   Gauge in big all-caps headings spaced awkwardly and its S and C read slowly). One Gauge weight, SemiBold, for every bold */
+	@font-face { font-family: 'CB Gauge'; src: url(assets/fonts/gauge-semibold.woff2) format('woff2'); font-weight: 100 900; font-display: swap; }
+	@font-face { font-family: 'CB Read'; src: url(assets/fonts/read-regular.woff2) format('woff2'); font-weight: 100 450; font-display: swap; }
+	@font-face { font-family: 'CB Read'; src: url(assets/fonts/read-semibold.woff2) format('woff2'); font-weight: 451 650; font-display: swap; }
+	@font-face { font-family: 'CB Read'; src: url(assets/fonts/read-bold.woff2) format('woff2'); font-weight: 651 900; font-display: swap; }
+	:root {
+		--graphite: #141519;
+		--graphite-2: #1c1d22;
+		--graphite-3: #26282e;
+		--steel: #8c929c;
+		--steel-light: #c9ced6;
+		--white: #f4f5f7;
+		--red: #c41428;
+		--red-deep: #8e0d1d;
+		--edge: #33363d;
+	}
+	* { box-sizing: border-box; }
+	html { scroll-behavior: smooth; }
+	body {
+		margin: 0;
+		background: var(--graphite);
+		color: var(--steel-light);
+		font: 400 17px/1.6 'CB Read', 'Segoe UI', system-ui, sans-serif;
+		-webkit-font-smoothing: antialiased;
+		font-kerning: normal;   /* Read carries a kern table since Nov 11 (tools/font-kerning); some browsers skip kerning on small text */
+	}
+	a { color: inherit; }
+	img { display: block; max-width: 100%; height: auto; }
+	.wrap { width: min(1120px, 100% - 32px); margin-inline: auto; }
+	.display { font-family: 'CB Read', 'Segoe UI', system-ui, sans-serif; font-weight: 700; text-transform: uppercase; letter-spacing: .01em; color: var(--white); }
+
+	/* top bar */
+	.top { position: sticky; top: 0; z-index: 10; background: rgba(20, 21, 25, .88); backdrop-filter: blur(8px); border-bottom: 1px solid var(--edge); }
+	.top .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; }
+	.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 800; font-size: 20px; }
+	.brand img { width: 34px; height: auto; }
+	.nav { display: flex; gap: 26px; }
+	.nav a { text-decoration: none; font: 600 14px/1 'CB Read', 'Segoe UI', sans-serif; letter-spacing: .08em; text-transform: uppercase; color: var(--steel); transition: color .15s; }
+	.nav a:hover { color: var(--white); }
+
+	/* hero: the full-color logo, still, on the slots' intro backdrop: smoke and embers drifting behind it,
+	   the red line of light across, a soft red bloom. Nothing comes in or moves on the logo itself. */
+	.hero { position: relative; z-index: 1; padding: 40px 0 30px; text-align: center; background: #0b0b0d; }
+	.hero .fx { position: absolute; inset: 0; overflow: hidden; pointer-events: none;
+		background: radial-gradient(ellipse 55% 75% at 50% 40%, #241014 0%, #0f0b0d 55%, #0b0b0d 100%); }
+	.hero .fx > span { position: absolute; inset: 0; }
+	.smoke { background: url(assets/smoke.jpg) 0 0 / auto 260% repeat-x; mix-blend-mode: screen; opacity: .45; animation: smoke-drift 40s linear infinite; }
+	.grain { background: url(assets/grain.png) 0 0 / 256px repeat; mix-blend-mode: overlay; opacity: .1; }
+	.vig { background: radial-gradient(ellipse 75% 90% at 50% 40%, transparent 50%, #000000a8 100%); }
+	.ember { position: absolute; bottom: -6px; width: var(--s); height: var(--s); border-radius: 50%; opacity: 0;
+		background: radial-gradient(circle, #ffd0d6 0%, #e0293d 40%, transparent 72%); animation: ember-rise var(--d) linear var(--w) infinite; }
+	.stage { position: relative; width: min(380px, 80vw); aspect-ratio: 1024 / 553; margin: 0 auto; }
+	.stage img { position: absolute; inset: 0; width: 100%; height: 100%; user-select: none; -webkit-user-drag: none; }
+	.stage .x { filter: drop-shadow(0 0 5px #e0293d3a); }
+	.stage .glow { position: absolute; left: 50%; top: 50%; width: 150%; aspect-ratio: 1.6; translate: -50% -50%; border-radius: 50%; opacity: .5; pointer-events: none;
+		background: radial-gradient(closest-side, #e0293d26, #a50d1f10 50%, transparent); }
+	.stage .line { position: absolute; left: 50%; top: 50%; width: 100vw; height: 2px; margin-left: -50vw; translate: 0 -50%; opacity: .7;
+		background: linear-gradient(90deg, transparent, #e0293d 20%, #ff9aa6 50%, #e0293d 80%, transparent); box-shadow: 0 0 10px #e0293dcc, 0 0 28px #e0293d66; }
+	.stage .line.under { top: calc(50% + 7px); height: 1px; opacity: .3; transform: scaleX(.8); box-shadow: none; }
+	.hero p { position: relative; margin: 14px auto 0; max-width: 560px; font-size: 18px; color: var(--steel-light); }
+	/* no hard edge into the games: the smoke and embers fade down into the page (option C, Riley, Nov 11) */
+	.hero { background: transparent; overflow-x: clip; }   /* the bloom and the light line are wider than a phone; the fade below still shows */
+	.hero .fx { bottom: -70px; mask-image: linear-gradient(180deg, #000 calc(100% - 110px), transparent);
+		background: radial-gradient(ellipse 55% 70% at 50% 34%, #241014 0%, #0f0b0d 55%, #0b0b0d 100%); }
+	@keyframes smoke-drift { from { background-position: 0 0; } to { background-position: -1200px 0; } }
+	@keyframes ember-rise { 0% { opacity: 0; transform: translate(0, 0); } 15% { opacity: var(--o); } 85% { opacity: var(--o); } 100% { opacity: 0; transform: translate(var(--x), -360px); } }
+	.btn {
+		display: inline-block; padding: 14px 28px; text-decoration: none;
+		font: 700 17px/1 'CB Read', 'Segoe UI', system-ui, sans-serif; letter-spacing: .08em; text-transform: uppercase;
+		clip-path: polygon(12px 0, 100% 0, calc(100% - 12px) 100%, 0 100%);
+		transition: background .15s, color .15s;
+	}
+	.btn.red { background: var(--red); color: var(--white); }
+	.btn.red:hover { background: #dd1a31; }
+	.btn.steel { background: var(--graphite-3); color: var(--steel-light); }
+	.btn.steel:hover { background: #31343b; color: var(--white); }
+
+	section { padding: 44px 0 56px; }
+	.kicker { font: 600 13px/1 'CB Read', 'Segoe UI', sans-serif; letter-spacing: .16em; text-transform: uppercase; color: var(--red); margin: 0 0 8px; }
+	h2 { margin: 0 0 22px; font-size: clamp(32px, 5vw, 46px); line-height: .95; }
+
+	/* game card */
+	.game { display: grid; grid-template-columns: 1.15fr 1fr; background: var(--graphite-2); border: 1px solid var(--edge); }
+	.game .art { position: relative; min-height: 300px; overflow: hidden; }
+	.game .art img { width: 100%; height: 100%; object-fit: cover; }
+	.game .art .live {
+		position: absolute; left: 0; bottom: 18px; padding: 7px 16px 7px 14px; background: var(--red); color: var(--white);
+		font: 700 14px/1 'CB Read', 'Segoe UI', system-ui, sans-serif; letter-spacing: .1em;
+		clip-path: polygon(0 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
+	}
+	.game .info { padding: 40px 40px 36px; display: flex; flex-direction: column; }
+	.game h3 { margin: 0; font-size: 48px; line-height: 1; }
+	.game .tag { margin: 8px 0 20px; color: var(--white); font-weight: 600; font-size: 19px; }
+	.game .info > p { margin: 0 0 26px; }
+	.facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--edge); border: 1px solid var(--edge); margin: 0 0 24px; }
+	.facts div { background: var(--graphite); padding: 12px 14px; }
+	.facts b { display: block; font: 800 24px/1 'CB Gauge', Bahnschrift, 'Arial Narrow', sans-serif; color: var(--white); letter-spacing: .03em; }
+	.facts small { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--steel); }
+	.where { margin-top: auto; font-size: 15px; color: var(--steel); }
+
+	.next { margin-top: 18px; display: flex; align-items: center; gap: 22px; padding: 26px 30px; border: 1px dashed var(--edge); color: var(--steel); }
+	.next img { width: 44px; opacity: .55; }
+	.next b { color: var(--steel-light); font: 700 20px/1 'CB Read', 'Segoe UI', system-ui, sans-serif; letter-spacing: .04em; text-transform: uppercase; }
+
+	/* operators */
+	.ops { background: var(--graphite-2); border-block: 1px solid var(--edge); }
+	.ops .cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+	.ops .col { padding: 26px; background: var(--graphite); border-top: 3px solid var(--red); }
+	.ops .col b { display: block; margin-bottom: 8px; color: var(--white); font: 700 20px/1.15 'CB Read', 'Segoe UI', system-ui, sans-serif; letter-spacing: .02em; text-transform: uppercase; }
+	.ops .col p { margin: 0; font-size: 16px; }
+
+	/* contact */
+	.contact { text-align: center; }
+	.contact h2 { margin-bottom: 18px; }
+	.contact p { margin: 0 auto 30px; max-width: 520px; }
+	.mail { font: 700 clamp(17px, 5vw, 36px)/1.15 'CB Read', 'Segoe UI', system-ui, sans-serif; color: var(--white); text-decoration: none; letter-spacing: 0; border-bottom: 3px solid var(--red); white-space: nowrap; }
+	.mail:hover { color: #fff; border-color: #dd1a31; }
+	.socials { margin-top: 24px; }
+	/* the X logo and the handle in one steel tone, a step under the email; both turn white on hover */
+	.socials a { display: inline-flex; align-items: center; gap: 11px; color: var(--steel-light); text-decoration: none; font: 600 clamp(18px, 3vw, 24px)/1 'CB Read', 'Segoe UI', sans-serif; transition: color .15s; }
+	.socials a svg { width: 1.05em; height: 1.05em; fill: currentColor; }
+	.socials a:hover { color: var(--white); }
+
+	footer { border-top: 1px solid var(--edge); padding: 30px 0 40px; text-align: center; font-size: 14px; color: var(--steel); }
+	footer .rg { color: var(--steel-light); font-weight: 600; letter-spacing: .06em; margin-bottom: 8px; }
+	footer .sep { display: inline-block; width: 1px; height: .95em; margin: 0 .75em; vertical-align: -.12em; background: currentColor; opacity: .7; }   /* our fonts have no '|' */
+
+	@media (max-width: 820px) {
+		.nav { gap: 16px; }
+		.nav a { font-size: 12px; letter-spacing: .06em; }
+		.game { grid-template-columns: 1fr; }
+		.game .info { padding: 28px 22px; }
+		.game h3 { font-size: clamp(28px, 9vw, 40px); }
+		.ops .cols { grid-template-columns: 1fr; }
+		section { padding: 34px 0 44px; }
+		.hero { padding: 26px 0 24px; }
+	}
+	@media (max-width: 480px) {
+		footer .sep-last { display: none; }
+		footer .bga { display: block; margin-top: 6px; }
+		/* phones: the full studio name and the three links do not fit on one line; the page is short, so the name wins */
+		.nav { display: none; }
+		.top .wrap { justify-content: center; }
+		.brand { white-space: nowrap; }
+		.facts { grid-template-columns: repeat(2, 1fr); }
+		.hero p { font-size: 18px; }
+	}
+</style>
+</head>
+<body>
+	<header class="top">
+		<div class="wrap">
+			<a class="brand display" href="#"><img src="assets/x-color.png" alt=""><span>Crossbanned Studios</span></a>
+			<nav class="nav">
+				<a href="#games">Games</a>
+				<a href="#operators">Operators</a>
+				<a href="#contact">Contact</a>
+			</nav>
+		</div>
+	</header>
+
+	<main>
+		<div class="hero">
+			<div class="fx" aria-hidden="true">
+				<span class="smoke"></span><span class="grain"></span>
+				<span class="embers"></span>
+				<span class="vig"></span>
+			</div>
+			<div class="stage" role="img" aria-label="Crossbanned Studios">
+				<span class="glow"></span>
+				<span class="line"></span><span class="line under"></span>
+				<img class="x" src="assets/intro-x.webp" width="1024" height="553" alt="">
+				<img class="full" src="assets/intro-wordmark.webp" width="1024" height="553" alt="">
+			</div>
+			<p>Original slots for Stake Engine.</p>
+			<script>
+				// embers rising behind the logo, from a fixed seed (the game intro's)
+				(() => {
+					let seed = 20261012;
+					const rand = () => { seed = (seed + 0x6d2b79f5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+					const between = (a, b) => a + rand() * (b - a);
+					const embers = document.querySelector('.hero .embers');
+					for (let i = 0; i < 28; i++) {
+						const e = document.createElement('i');
+						e.className = 'ember';
+						e.style.cssText = `left:${between(3, 97).toFixed(1)}%;--s:${between(3, 7).toFixed(1)}px;--d:${between(3.5, 7).toFixed(2)}s;--w:${between(-7, 0).toFixed(2)}s;--x:${between(-40, 40).toFixed(0)}px;--o:${between(.35, .9).toFixed(2)}`;
+						embers.append(e);
+					}
+				})();
+			</script>
+		</div>
+
+		<section id="games">
+			<div class="wrap">
+				<p class="kicker">Games</p>
+				<h2 class="display">Our slots</h2>
+
+				<article class="game">
+					<div class="art">
+						<img src="assets/femboy-wilds.webp" width="1200" height="900" alt="Femboy Wilds: Ren, Eden, Aster and Milo under the Femboy Wilds logo">
+						<span class="live">OUT NOW</span>
+					</div>
+					<div class="info">
+						<h3 class="display">Femboy Wilds</h3>
+						<p class="tag">The world's first femboy slot.</p>
+						<p>Pick your favorite of four femboys and the whole game takes on his world. Tumbling wins, expanding character wilds and VS duels where two boys face off for the reel.</p>
+						<div class="facts">
+							<div><b>6x4</b><small>Ways</small></div>
+							<div><b>96%</b><small>RTP</small></div>
+							<div><b>15,000x</b><small>Max win</small></div>
+							<div><b>High</b><small>Volatility</small></div>
+							<div><b>Tumbles</b><small>Feature</small></div>
+							<div><b>5</b><small>Bonus buys</small></div>
+						</div>
+						<p class="where">Live on Stake Engine casinos.</p>
+					</div>
+				</article>
+
+				<div class="next">
+					<img src="assets/x-color.png" alt="">
+					<div><b>Next slot</b><br>In development.</div>
+				</div>
+			</div>
+		</section>
+
+		<section id="operators" class="ops">
+			<div class="wrap">
+				<p class="kicker">For operators</p>
+				<h2 class="display">Run a Stake Engine casino?</h2>
+				<div class="cols">
+					<div class="col"><b>Ready to add</b><p>Our games are on the Stake Engine network, so they can go into your lobby straight away.</p></div>
+					<div class="col"><b>Full art packs</b><p>Backgrounds, characters, symbols, logos and lobby tiles in seven ratios, plus gameplay video.</p></div>
+					<div class="col"><b>Direct contact</b><p>Talk to the people who make the games. We answer quickly and help with launches and promotions.</p></div>
+				</div>
+			</div>
+		</section>
+
+		<section id="contact" class="contact">
+			<div class="wrap">
+				<p class="kicker">Contact</p>
+				<h2 class="display">Get in touch</h2>
+				<p>Partnerships, operator requests, art packs or press.</p>
+				<a class="mail" href="mailto:crossbannedstudios@gmail.com">crossbannedstudios@gmail.com</a>
+				<div class="socials"><a href="https://x.com/crossbanned" rel="noopener" target="_blank" aria-label="Crossbanned Studios on X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg><span>@crossbanned</span></a></div>
+			</div>
+		</section>
+	</main>
+
+	<footer>
+		<div class="wrap">
+			<div class="rg">18+<span class="sep"></span>Please Gamble Responsibly<span class="sep sep-last"></span><a class="bga" href="https://www.begambleaware.org" rel="noopener" target="_blank">BeGambleAware.org</a></div>
+			<div>&copy; 2026 Crossbanned Studios</div>
+		</div>
+	</footer>
+</body>
+</html>
